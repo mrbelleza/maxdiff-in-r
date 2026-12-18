@@ -1,6 +1,6 @@
 # End-to-End MaxDiff & Hierarchical Bayes Modeling in R
 
-An open-source, fully parameterized **Best-Worst Scaling (MaxDiff)** pipeline built from scratch in R—covering D-optimal experimental design generation, Monte Carlo respondent simulation with correlated heterogeneity, and individual-level **Hierarchical Bayes Multinomial Logit (HB-MNL)** estimation.
+An open-source, fully parameterized **Best-Worst Scaling (MaxDiff)** pipeline built from scratch in R, covering D-optimal experimental design generation, Monte Carlo respondent simulation with correlated heterogeneity, and individual-level **Hierarchical Bayes Multinomial Logit (HB-MNL)** estimation.
 
 ## Why This Project?
 Commercial platforms (such as Sawtooth Lighthouse Studio) excel at survey hosting and adaptive real-time fielding, while automating the underlying math behind proprietary interfaces. This repository rebuilds the statistical engine transparently in open-source R—and scales dynamically to **any `(n, t, k)` design** (`n` items, `t` tasks per respondent, `k` items per task).
