@@ -71,9 +71,10 @@ scores_100 <- sweep(scores_100, 1, rowSums(scores_100), "/") * 100
 
 scores_long <- as_tibble(scores_100) %>%
   pivot_longer(everything(), names_to = "attr_code", values_to = "score") %>%
-  left_join(attributes_df, by = "attr_code")
+  left_join(attributes_df, by = "attr_code") %>%
+  mutate(attr_display = paste(attr_code, "-", attr_label))
 
-p3 <- ggplot(scores_long, aes(x = score, y = reorder(attr_label, score, FUN = median))) +
+p3 <- ggplot(scores_long, aes(x = score, y = reorder(attr_display, score, FUN = median))) +
   geom_boxplot(fill = "#2b8cbe", alpha = 0.75, outlier.alpha = 0.2, outlier.size = 0.8) +
   labs(
     title = "MaxDiff Preference Shares (Sawtooth 0-100 Rescaled Scores)",
