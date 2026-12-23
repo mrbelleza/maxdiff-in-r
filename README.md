@@ -24,3 +24,22 @@ source("R/01_generate_experimental_design.R")
 source("R/02_simulate_respondent_choices.R")
 source("R/03_estimate_mnl_and_hb.R")
 source("R/04_visualize_results.R")
+
+
+```
+
+## Field-Ready Export (Multi-Version Qualtrics & QuestionPro)
+
+A common pitfall when running MaxDiff outside dedicated software like Sawtooth is fielding a **single fixed version** of the design. Showing every respondent the exact same tasks introduces context bias, weak two-way pair balance, and fixed order effects.
+
+To support an **end-to-end workflow without paid MaxDiff platform add-ons**, `R/04_export_survey_platforms.R` takes the generated design Parquet file and exports ready-to-field assets to `survey_export/`:
+
+* **Multi-version design CSVs:**
+  * `maxdiff_qualtrics_loop_merge.csv` (wide format: `version`, `task_id`, `item_1`…`item_k`) for **Qualtrics Loop & Merge**.
+  * `maxdiff_questionpro_design.csv` (long tabular matrix: `Version`, `Task`, `Position`, `ItemID`, `ItemText`) for **QuestionPro / SurveyAnalytics**.
+* **Client-side validation (`qualtrics_best_worst_validation.js`):** Lightweight JavaScript snippet that prevents respondents from selecting the same item as both *Best* and *Worst* on the same task.
+* **Pair co-occurrence audit:** Prints a quick comparison of **1 version vs. multi-version** pair coverage so you can verify two-way balance before launching field.
+
+> **Interoperability:** The exported `.parquet` design and response files are directly compatible with the companion Python implementation (`maxdiff-in-python`).
+
+See [`survey_export/README.md`](survey_export/README.md) for step-by-step platform setup instructions.
